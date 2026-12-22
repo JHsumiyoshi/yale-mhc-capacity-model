@@ -1,0 +1,57 @@
+"factor","level","scenario","policy","pct_in_time","pct_in_time_high","meets_guardrail","avg_wait_late"
+"Weekly arrivals",0.8,"Perfect triage","Baseline (status quo proxy)",1,1,TRUE,1.00011152416357
+"Weekly arrivals",0.8,"Perfect triage","Stepped care",1,1,TRUE,1
+"Weekly arrivals",0.8,"Perfect triage","Safeguarded (v1 recommendation)",1,1,TRUE,1
+"Weekly arrivals",0.8,"Perfect triage","Recommended",1,1,TRUE,1
+"Weekly arrivals",0.8,"100% routed up","Baseline (status quo proxy)",0.999948316923055,0.999508256880734,TRUE,1.00156158429765
+"Weekly arrivals",0.8,"100% routed up","Stepped care",1,1,TRUE,1
+"Weekly arrivals",0.8,"100% routed up","Safeguarded (v1 recommendation)",1,1,TRUE,1
+"Weekly arrivals",0.8,"100% routed up","Recommended",1,1,TRUE,1
+"Weekly arrivals",0.9,"Perfect triage","Baseline (status quo proxy)",0.992945192807232,0.931183299747673,TRUE,1.14562980465669
+"Weekly arrivals",0.9,"Perfect triage","Stepped care",1,1,TRUE,1
+"Weekly arrivals",0.9,"Perfect triage","Safeguarded (v1 recommendation)",1,1,TRUE,1
+"Weekly arrivals",0.9,"Perfect triage","Recommended",1,1,TRUE,1
+"Weekly arrivals",0.9,"100% routed up","Baseline (status quo proxy)",0.989678821758224,0.899014288073838,FALSE,1.21229502463217
+"Weekly arrivals",0.9,"100% routed up","Stepped care",0.99993638502018,0.999383058201168,TRUE,1.00191511998575
+"Weekly arrivals",0.9,"100% routed up","Safeguarded (v1 recommendation)",1,1,TRUE,1.00043410852713
+"Weekly arrivals",0.9,"100% routed up","Recommended",1,1,TRUE,1.00021705426357
+"Weekly arrivals",1,"Perfect triage","Baseline (status quo proxy)",0.95790151607035,0.592328192953943,FALSE,1.99257562628407
+"Weekly arrivals",1,"Perfect triage","Stepped care",0.999225563511648,0.992260373235624,TRUE,1.02257449627528
+"Weekly arrivals",1,"Perfect triage","Safeguarded (v1 recommendation)",0.99985627631102,0.998549350983164,TRUE,1.00528444901633
+"Weekly arrivals",1,"Perfect triage","Recommended",0.999562487205317,0.99560437587121,TRUE,1.0161491439077
+"Weekly arrivals",1,"100% routed up","Baseline (status quo proxy)",0.953155154726893,0.56075374689517,FALSE,2.13441460797162
+"Weekly arrivals",1,"100% routed up","Stepped care",0.98969194169218,0.899192540416093,FALSE,1.23908393735516
+"Weekly arrivals",1,"100% routed up","Safeguarded (v1 recommendation)",0.995996058644524,0.960684114633931,TRUE,1.13191054783999
+"Weekly arrivals",1,"100% routed up","Recommended",0.992958255340847,0.931084827945167,TRUE,1.16685904372431
+"Weekly arrivals",1.1,"Perfect triage","Baseline (status quo proxy)",0.870898235601135,0.43090773729639,FALSE,3.11935694653566
+"Weekly arrivals",1.1,"Perfect triage","Stepped care",0.982061864910456,0.825022385126921,FALSE,1.40764644744107
+"Weekly arrivals",1.1,"Perfect triage","Safeguarded (v1 recommendation)",0.992154244092282,0.923740943195027,TRUE,1.21174961578539
+"Weekly arrivals",1.1,"Perfect triage","Recommended",0.986208120676651,0.865833164323117,FALSE,1.3477800310394
+"Weekly arrivals",1.1,"100% routed up","Baseline (status quo proxy)",0.841163613366965,0.421283210179604,FALSE,3.29069840109769
+"Weekly arrivals",1.1,"100% routed up","Stepped care",0.9582160720129,0.594839375220965,FALSE,2.00313985801458
+"Weekly arrivals",1.1,"100% routed up","Safeguarded (v1 recommendation)",0.972488349497589,0.730045139350734,FALSE,1.77275358626015
+"Weekly arrivals",1.1,"100% routed up","Recommended",0.962557287594084,0.63369614792751,FALSE,1.87496541386379
+"Weekly arrivals",1.2,"Perfect triage","Baseline (status quo proxy)",0.646420902626173,0.345861179110583,FALSE,4.02659032332181
+"Weekly arrivals",1.2,"Perfect triage","Stepped care",0.954623276123298,0.563395031060083,FALSE,2.10811843361345
+"Weekly arrivals",1.2,"Perfect triage","Safeguarded (v1 recommendation)",0.96773154871906,0.683155691213861,FALSE,1.81720363379603
+"Weekly arrivals",1.2,"Perfect triage","Recommended",0.958169287786213,0.597442312379857,FALSE,2.04146416785821
+"Weekly arrivals",1.2,"100% routed up","Baseline (status quo proxy)",0.61738159262483,0.341089016382158,FALSE,4.16380136900933
+"Weekly arrivals",1.2,"100% routed up","Stepped care",0.897502340698258,0.454592997758072,FALSE,2.9232127249948
+"Weekly arrivals",1.2,"100% routed up","Safeguarded (v1 recommendation)",0.934471114709537,0.52093751743849,FALSE,2.63742296522732
+"Weekly arrivals",1.2,"100% routed up","Recommended",0.915028192284078,0.468034975408972,FALSE,2.75449863885266
+"Course length",0.75,"Perfect triage","Baseline (status quo proxy)",1,1,TRUE,1
+"Course length",0.75,"Perfect triage","Stepped care",1,1,TRUE,1
+"Course length",0.75,"Perfect triage","Safeguarded (v1 recommendation)",1,1,TRUE,1
+"Course length",0.75,"Perfect triage","Recommended",1,1,TRUE,1
+"Course length",0.75,"100% routed up","Baseline (status quo proxy)",1,1,TRUE,1
+"Course length",0.75,"100% routed up","Stepped care",1,1,TRUE,1
+"Course length",0.75,"100% routed up","Safeguarded (v1 recommendation)",1,1,TRUE,1
+"Course length",0.75,"100% routed up","Recommended",1,1,TRUE,1
+"Course length",1.25,"Perfect triage","Baseline (status quo proxy)",0.664161490307748,0.446839481724022,FALSE,3.91048547673278
+"Course length",1.25,"Perfect triage","Stepped care",0.956413834561925,0.591693230350433,FALSE,2.41639623018807
+"Course length",1.25,"Perfect triage","Safeguarded (v1 recommendation)",0.98753445730719,0.894668273839492,FALSE,1.87632655618601
+"Course length",1.25,"Perfect triage","Recommended",0.958716591752184,0.614637950735118,FALSE,2.32533720159997
+"Course length",1.25,"100% routed up","Baseline (status quo proxy)",0.60476581778426,0.442690049421613,FALSE,4.07268183449076
+"Course length",1.25,"100% routed up","Stepped care",0.881066107318569,0.51547839802039,FALSE,3.12565478869327
+"Course length",1.25,"100% routed up","Safeguarded (v1 recommendation)",0.867344004146365,0.862070581137502,FALSE,2.75993037456173
+"Course length",1.25,"100% routed up","Recommended",0.907133329610247,0.523842563768044,FALSE,2.99903503384276

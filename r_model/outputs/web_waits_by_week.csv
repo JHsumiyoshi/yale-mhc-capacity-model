@@ -1,0 +1,61 @@
+"policy","week","wait_weeks"
+"Baseline (status quo proxy)",1,1
+"Baseline (status quo proxy)",2,1
+"Baseline (status quo proxy)",3,1
+"Baseline (status quo proxy)",4,1
+"Baseline (status quo proxy)",5,1
+"Baseline (status quo proxy)",6,1.00052325581395
+"Baseline (status quo proxy)",7,1.00904901604221
+"Baseline (status quo proxy)",8,1.30208287792166
+"Baseline (status quo proxy)",9,1.65866882779755
+"Baseline (status quo proxy)",10,1.850343854524
+"Baseline (status quo proxy)",11,1.97141624807858
+"Baseline (status quo proxy)",12,2.00049742654172
+"Baseline (status quo proxy)",13,1.82158864239627
+"Baseline (status quo proxy)",14,1.60898929512479
+"Baseline (status quo proxy)",15,2.16064734942316
+"Stepped care",1,1
+"Stepped care",2,1
+"Stepped care",3,1
+"Stepped care",4,1
+"Stepped care",5,1
+"Stepped care",6,1
+"Stepped care",7,1
+"Stepped care",8,1
+"Stepped care",9,1
+"Stepped care",10,1.00551837402528
+"Stepped care",11,1.01461617240829
+"Stepped care",12,1.03139190676564
+"Stepped care",13,1.00253985507246
+"Stepped care",14,1.00278746888932
+"Stepped care",15,1.01017204103568
+"Safeguarded (v1 recommendation)",1,1
+"Safeguarded (v1 recommendation)",2,1
+"Safeguarded (v1 recommendation)",3,1
+"Safeguarded (v1 recommendation)",4,1
+"Safeguarded (v1 recommendation)",5,1
+"Safeguarded (v1 recommendation)",6,1
+"Safeguarded (v1 recommendation)",7,1
+"Safeguarded (v1 recommendation)",8,1
+"Safeguarded (v1 recommendation)",9,1
+"Safeguarded (v1 recommendation)",10,1.00007614213198
+"Safeguarded (v1 recommendation)",11,1.00002590673575
+"Safeguarded (v1 recommendation)",12,1.00296451535431
+"Safeguarded (v1 recommendation)",13,1
+"Safeguarded (v1 recommendation)",14,1.00084595202399
+"Safeguarded (v1 recommendation)",15,1.00275105707162
+"Recommended (grid search)",1,1
+"Recommended (grid search)",2,1
+"Recommended (grid search)",3,1
+"Recommended (grid search)",4,1
+"Recommended (grid search)",5,1
+"Recommended (grid search)",6,1
+"Recommended (grid search)",7,1.00023688416193
+"Recommended (grid search)",8,1.00940945359034
+"Recommended (grid search)",9,1.01783973900901
+"Recommended (grid search)",10,1.02641633595479
+"Recommended (grid search)",11,1.03801452184412
+"Recommended (grid search)",12,1.0260040466956
+"Recommended (grid search)",13,1.00132905982906
+"Recommended (grid search)",14,1.00266406982434
+"Recommended (grid search)",15,1.01215152755349

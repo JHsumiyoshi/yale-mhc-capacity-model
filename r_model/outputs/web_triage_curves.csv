@@ -1,0 +1,25 @@
+"policy","conservatism","scenario","pct_in_time","pct_in_time_high","undertreated","overtreated"
+"Baseline (status quo proxy)",NA,"Perfect triage",0.958820376770981,0.59538952538722,0,0
+"Baseline (status quo proxy)",0,"0% routed up",0.963686506150251,0.640173535240517,236.48,0
+"Baseline (status quo proxy)",0.25,"25% routed up",0.961246920711382,0.61700766726731,177.76,58.2
+"Baseline (status quo proxy)",0.5,"50% routed up",0.958853792877451,0.595178143423627,118.62,117.61
+"Baseline (status quo proxy)",0.75,"75% routed up",0.95642977784208,0.575704371313902,59.2,176.72
+"Baseline (status quo proxy)",1,"100% routed up",0.953950596992756,0.558199328202442,0,236.51
+"Stepped care",NA,"Perfect triage",0.999547124284494,0.995484431960177,0,0
+"Stepped care",0,"0% routed up",0.999992035045798,0.99991935483871,236.48,0
+"Stepped care",0.25,"25% routed up",0.999907370204534,0.999046464064456,177.76,58.2
+"Stepped care",0.5,"50% routed up",0.999517228424998,0.995183837313655,118.62,117.61
+"Stepped care",0.75,"75% routed up",0.997449791693598,0.974852936964167,59.2,176.72
+"Stepped care",1,"100% routed up",0.991562378298144,0.916739118431336,0,236.51
+"Safeguarded (v1 recommendation)",NA,"Perfect triage",0.999903781586077,0.99903371163616,0,0
+"Safeguarded (v1 recommendation)",0,"0% routed up",1,1,236.48,0
+"Safeguarded (v1 recommendation)",0.25,"25% routed up",1,1,177.76,58.2
+"Safeguarded (v1 recommendation)",0.5,"50% routed up",0.99990773054817,0.999067177355172,118.62,117.61
+"Safeguarded (v1 recommendation)",0.75,"75% routed up",0.999466230137765,0.994734972072564,59.2,176.72
+"Safeguarded (v1 recommendation)",1,"100% routed up",0.997062258306992,0.97101876106315,0,236.51
+"Recommended (grid search)",NA,"Perfect triage",0.999736091135997,0.997357103249032,0,0
+"Recommended (grid search)",0,"0% routed up",0.998057950312706,0.999959677419355,236.48,0
+"Recommended (grid search)",0.25,"25% routed up",0.999964013908004,0.999633913170643,177.76,58.2
+"Recommended (grid search)",0.5,"50% routed up",0.999723610938002,0.997230451858776,118.62,117.61
+"Recommended (grid search)",0.75,"75% routed up",0.998500388624776,0.985193611206829,59.2,176.72
+"Recommended (grid search)",1,"100% routed up",0.99449041812476,0.945687601004293,0,236.51
