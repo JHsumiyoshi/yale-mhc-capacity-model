@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets the next therapy slot? · Yale MHC capacity model</title>
+<meta name="claude:search" content="An interactive presentation and dashboard for a university counseling-center capacity simulation. Presentation mode walks through six slides with charts; Explore mode lets you change demand, triage and capacity-allocation levers and rerun the simulation live in the browser. Clean, light, projector-friendly layout; also a class final-project model explorer.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Who gets the next therapy slot?<small>Yale MHC capacity model · MGT 809 · Samuel Wong, Jian He, Becca Qiu</small></div>
+  <div class="modes" role="tablist">
+    <button id="m-present" class="on" role="tab">Presentation</button>
+    <button id="m-explore" role="tab">Explore</button>
+  </div>
+  <a class="toplink" href="https://github.com/JHsumiyoshi/yale-mhc-capacity-model" target="_blank" rel="noopener">Source &amp; R model ↗</a>
+</header>
+
+<!-- ======================= PRESENTATION ======================= -->
+<main id="present">
+  <div class="stage-wrap"><div class="stage" id="stage">
+
+    <!-- 1 -->
+    <section class="slide on" data-i="0">
+      <div class="kicker">01 · The business problem</div>
+      <h2>Admitting a student to weekly therapy books clinician time for weeks ahead</h2>
+      <div class="cols">
+        <ul class="bul">
+          <li><b>One admission is a standing commitment.</b> A standard-need student in weekly therapy holds one clinician hour every week for about 6 weeks.</li>
+          <li><b>Seats taken in September are still taken in October,</b> so slots free up slowly just as midterms and finals push requests up.</li>
+          <li><b>Yale context:</b> MHC served over 1,000 students a week in fall 2021. Yale aims for an evaluation within 2–4 weekdays and a therapist within a couple of weeks.</li>
+        </ul>
+        <div>
+          <div class="chart-title">One admission in week 3 books six weeks of a clinician's calendar</div>
+          <div id="s1-strip" class="strip"></div>
+          <div class="chart-title" style="margin-top:14px">Baseline (status quo proxy): weeks until first therapy session, by the week a student asks</div>
+          <div id="s1-chart"></div>
+        </div>
+      </div>
+      <div class="take" id="s1-take"></div>
+      <div class="srcnote">Sources: Yale Daily News (2021), Yale Well, CCMH 2025 Annual Report. Simulation: R model, perfect triage, 200 simulated semesters.</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-i="1">
+      <div class="kicker">02 · How the model works</div>
+      <h2>A week-by-week simulation of one fall semester, run 200 times</h2>
+      <div class="flow">
+        <div class="node"><h4>Students ask for help</h4>~145 a week (Poisson)<br>×1.4 at midterms and finals</div>
+        <div class="arrow">→</div>
+        <div class="node"><h4>Initial evaluation</h4>First come, first served. Uses hours left after ongoing care, never less than the <b>reserve</b></div>
+        <div class="arrow">→</div>
+        <div class="node"><h4>Triage</h4>20% are borderline (Standard vs. Low). <b>Perfect</b> triage routes them by true need; <b>imperfect</b> triage routes a share up</div>
+        <div class="arrow">→</div>
+        <div class="branches">
+          <div class="branch"><span class="tag t-high">High 10%</span><span>Individual therapy, weekly, 9 weeks. First in the waiting list</span></div>
+          <div class="branch"><span class="tag t-std">Standard 45%</span><span>Individual therapy, weekly, 6 weeks</span></div>
+          <div class="branch"><span class="tag t-low">Low 45%</span><span>Offered <b>group</b> (6 per clinician hour, 5 weeks, 60% accept); otherwise individual, weekly or <b>biweekly</b></span></div>
+        </div>
+      </div>
+      <div style="margin-top:22px" class="chart-title">Each week, 1,000 clinician hours are split three ways</div>
+      <div class="capbar">
+        <div style="flex:81;background:#5a6f94">Ongoing individual therapy (booked for whole courses)</div>
+        <div style="flex:4;background:var(--c-rec)"></div>
+        <div style="flex:15;background:#c9a65a">Evaluations (≥ reserve)</div>
+      </div>
+      <div class="hint" style="margin-top:4px">Illustrative split. Group share and the evaluation reserve are the manager's levers.</div>
+      <div class="order"><span>① Freed hours go to evaluated students waiting (high need first)</span><span>② Open group seats are filled</span><span>③ Remaining hours go to new evaluations</span></div>
+      <div class="levers"><span class="chip lever">Lever: reserve for evaluations</span><span class="chip lever">Lever: group share of hours</span><span class="chip lever">Lever: weekly vs. biweekly (low need)</span><span class="chip scen">Scenario: triage accuracy</span><span class="chip scen">Scenario: arrivals, course length</span></div>
+      <div class="srcnote">Out of scope: urgent crisis care, acute care and psychiatry (assumed handled separately). "High need" = needs prompt, more intensive ongoing therapy.</div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-i="2">
+      <div class="kicker">03 · Policy comparison</div>
+      <h2>Offering group therapy to low-need students removes the late-semester queue</h2>
+      <div class="cols even">
+        <div><div class="chart-title">Weeks until first therapy session, by week asked (perfect triage)</div><div id="s3-chart"></div></div>
+        <div>
+          <table class="k" id="s3-table"></table>
+          <div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+            <button class="btn" id="s3-run">▶ Run the model live (200 semesters)</button>
+            <span class="hint" id="s3-status">R results shown. Live run uses the browser port of the R model.</span>
+          </div>
+        </div>
+      </div>
+      <div class="take" id="s3-take"></div>
+      <div class="srcnote">Base demand (145/week), perfect triage. % in time: first session within 1 week (high need) or 3 weeks (others). Guardrail: ≥90% of high-need students within 1 week.</div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-i="3">
+      <div class="kicker">04 · Triage uncertainty</div>
+      <h2>Routing unclear cases up mainly costs high-need students</h2>
+      <div class="legend" id="s4-legend"></div>
+      <div class="two">
+        <div><div class="chart-title">All students: first session within target</div><div id="s4-a"></div></div>
+        <div><div class="chart-title">High-need students: first session within 1 week</div><div id="s4-b"></div></div>
+      </div>
+      <div class="take" id="s4-take"></div>
+      <div class="srcnote">Base demand. ◆ = perfect triage benchmark. 0–100% = share of borderline students routed up to individual therapy. R model, 100 semesters per point.</div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-i="4">
+      <div class="kicker">05 · Stress testing</div>
+      <h2>If demand grows 10%, protect evaluation hours; at +20%, Yale needs more capacity</h2>
+      <table class="k" id="s5-table"></table>
+      <div class="take" id="s5-take"></div>
+      <div class="srcnote">Best policy = R grid search over 154 policies at each setting (guardrail first, then most students seen in time, then smallest change). ✓/✗ = meets the 90% high-need guardrail. 50 semesters per policy.</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" data-i="5">
+      <div class="kicker">06 · Management recommendation</div>
+      <h2>Start with a small group program; watch demand and switch on safeguards when it rises</h2>
+      <div class="cards" id="s6-cards"></div>
+      <ul class="bul" style="margin-top:22px;font-size:17px">
+        <li><b>Watch two numbers every week:</b> new requests against ~145 a week, and the share of high-need students starting therapy within a week.</li>
+        <li><b>What this model does not claim:</b> it measures timely access and appropriate routing, not whether treatment works. Crisis care and psychiatry are outside it.</li>
+      </ul>
+      <div class="srcnote">All numbers from the R model (mhc_model_v2). Inputs: Yale (2021) capacity proxy, CCMH 2025 benchmark, and stated assumptions. See Explore → Assumptions &amp; sources.</div>
+    </section>
+
+  </div></div>
+  <div class="navbar">
+    <button id="prev">← Previous</button>
+    <div class="dots" id="dots"></div>
+    <button id="next">Next →</button>
+  </div>
+</main>
+
+<!-- ======================= EXPLORE ======================= -->
+<main id="explore">
+  <div class="ex">
+    <aside class="side">
+      <h3>Preset scenarios</h3>
+      <div class="presets" id="presets"></div>
+      <h3>Scenario</h3>
+      <div class="ctl"><label>Weekly student arrivals <b id="v-arr"></b></label><input type="range" id="i-arr" min="100" max="200" step="1"></div>
+      <div class="ctl"><label>Therapy duration (course length) <b id="v-dur"></b></label><input type="range" id="i-dur" min="0.75" max="1.25" step="0.05"></div>
+      <div class="ctl"><label>Triage</label><div class="seg" id="i-tri"><button data-v="perfect">Perfect</button><button data-v="imperfect">Imperfect</button></div></div>
+      <div class="ctl" id="row-cons"><label>Borderline students routed up <b id="v-cons"></b></label><input type="range" id="i-cons" min="0" max="1" step="0.05"></div>
+      <h3>Policy</h3>
+      <div class="pols" id="pols"></div>
+      <div class="ctl"><label>Reserved for initial evaluations <b id="v-res"></b></label><input type="range" id="i-res" min="0" max="0.25" step="0.025"></div>
+      <div class="ctl"><label>Group therapy share of hours <b id="v-grp"></b></label><input type="range" id="i-grp" min="0" max="0.10" step="0.01"></div>
+      <div class="ctl"><label>Low-need individual therapy</label><div class="seg" id="i-bw"><button data-v="0">Weekly</button><button data-v="1">Biweekly</button></div></div>
+      <div class="ctl" id="row-bwmode"><label>Biweekly version</label><div class="seg" id="i-bwm"><button data-v="1.5">Fewer sessions</button><button data-v="2">Same sessions</button></div>
+        <div class="hint" style="margin-top:4px">Fewer sessions (model default): a 5-session course becomes 4 sessions over 8 weeks. Same sessions: 5 over 10 weeks.</div></div>
+      <button class="btn ghost" id="loadbest" style="width:100%;margin-top:4px">Load R's best policy for this scenario</button>
+      <div class="hint" id="loadbest-hint" style="margin-top:6px"></div>
+      <h3>Simulation</h3>
+      <div class="hint">Runs live in your browser: 200 simulated semesters per policy, same seeds for every policy. Results update when you change a control.</div>
+    </aside>
+
+    <div class="main">
+      <section>
+        <h2>Your policy vs. the baseline <span class="status" id="runstatus"></span></h2>
+        <p class="lead" id="scen-desc"></p>
+        <div class="kpis" id="kpis"></div>
+        <div class="kpis" id="kpis2" style="margin-top:12px"></div>
+      </section>
+      <section>
+        <h2>Semester clock</h2>
+        <p class="lead">Average weeks from asking for help to the first therapy session, by the week the student asks. Live simulation.</p>
+        <div id="ex-chart"></div>
+      </section>
+      <section>
+        <h2>Policy comparison under this scenario</h2>
+        <p class="lead">Live simulation of the four named policies and yours, same scenario and seeds. Where the R model has a saved result for exactly this setting, it is shown next to the live number.</p>
+        <table class="t" id="cmp"></table>
+      </section>
+      <section>
+        <h2>R cross-check for this exact combination</h2>
+        <p class="lead" id="rcheck-lead"></p>
+        <div id="rcheck"></div>
+        <details><summary>Which scenarios and policies are precomputed in R?</summary>
+          <ul class="hint" style="font-size:13px;line-height:1.6">
+            <li><b>Full policy grid</b> (154 policies, 100 semesters each): base demand (145/week), base course length; perfect triage and 0%, 25%, 50%, 75%, 100% routed up. Reserve ∈ {0, 10, 12.5, 15, 17.5, 20, 25}%, group share 0–10% in 1-point steps, weekly or biweekly (fewer-sessions version).</li>
+            <li><b>Sensitivity runs</b> (50 semesters each): arrivals at 80/90/110/120% of base and course length at 75/125%, under perfect triage and 100% routed up. Best policy from a full grid at each, plus the four named policies.</li>
+            <li><b>Biweekly test</b> (200 semesters): recommended reserve and group share, weekly vs. both biweekly versions, base and +20% arrivals, perfect and 100% routed up.</li>
+            <li>Everything else in Explore is live simulation only.</li>
+          </ul></details>
+      </section>
+      <section>
+        <h2>Assumptions &amp; sources</h2>
+        <p class="lead">Every input, split into verified data, calibration proxies (numbers derived from data with a modeling step), and assumptions.</p>
+        <table class="t" id="params"></table>
+      </section>
+      <section>
+        <h2>Limitations</h2>
+        <ul class="hint" style="font-size:14px;line-height:1.65;color:var(--ink2)">
+          <li><b>Capacity and arrivals rest on one 2021 Yale figure</b> (over 1,000 students served per week in a record-demand semester). MHC has added clinicians since, and national demand has been flat. Current pressure may be lower; the stress tests show what changes if it is higher.</li>
+          <li><b>Treatment effectiveness is not modeled.</b> The model tracks who gets which plan and when, not whether care works. Biweekly therapy with fewer sessions saves capacity by delivering less care.</li>
+          <li><b>Crisis care, acute care and psychiatry are out of scope.</b> "High need" means students who need prompt, intensive ongoing therapy, not emergencies.</li>
+          <li><b>The baseline is a status quo proxy.</b> Yale does offer group therapy; the baseline isolates the default-to-individual pattern and is not Yale's actual operating model.</li>
+          <li>Need mix, the borderline share, group acceptance and the weekly demand pattern are assumptions without public Yale data. No-shows and clinician types are not modeled.</li>
+          <li>Waits are at least 1 week by construction (evaluation in the week a student asks, therapy from the next week).</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Validation: browser simulation vs. R</h2>
+        <p class="lead" id="val-lead"></p>
+        <details><summary>Show all comparisons</summary><table class="t" id="val"></table></details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="data/data.js"></script>
+<script src="data/grid.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
