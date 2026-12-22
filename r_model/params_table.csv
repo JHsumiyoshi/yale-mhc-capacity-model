@@ -1,0 +1,14 @@
+input,value,unit,source_type,source,how it is used
+weeks,15,weeks,Yale-specific,Yale academic calendar (fall term),Midterms weeks 7-8; Thanksgiving week 13; reading period and finals weeks 14-15
+clinician_hours,1000,clinician hours per week,Yale-specific (2021),"Yale Daily News: MHC served over 1,000 students per week in fall 2021 (https://yaledailynews.com/?p=179770)",Weekly capacity proxy = observed weekly throughput at a time of record demand; MHC has added clinicians since
+base_arrivals,145,new students per normal week,Yale-specific + external benchmark,"1,000 students/week (Yale 2021) divided by ~6.9 appointments per client (CCMH 2025 Annual Report: 1,114,255 appointments for 162,187 students, https://ccmh.psu.edu/annual-reports)","Cross-check: 145 x 15 weeks x 2 terms = ~4,350 students/year = ~28% of Yale's 15,564 students (Yale OIR fact sheet 2024-25); national counseling-center use is ~11% (AUCCCD 2023-24) and 37% of students received any therapy (Healthy Minds 2024-25)"
+weeks_high / weeks_std / weeks_low_ind / weeks_group,9 / 6 / 5 / 5,weekly sessions per course of care,External benchmark (calibrated),"CCMH 2025: ~6.9 appointments per client; Yale Health: MHC 'primarily offers short-term therapy' with no visit limits (https://yalehealth.yale.edu/node/48)",Mix-weighted course plus the evaluation = 6.85 appointments per student
+target_high / target_other,1 / 3,weeks to first therapy session,Yale-specific + team choice,"Yale: evaluation within 2-4 weekdays, therapist typically within a couple of weeks (https://yalewell.yale.edu/node/20)",Defines 'seen within target'
+group_size,6,students per group clinician hour,Proposal,Proposal: one clinician serves 5 to 8 students in group therapy,
+week_mult,"0.8 (wk1-2), 1.0 (wk3-6), 1.4 (wk7-8), 1.1 (wk9-12), 0.6 (wk13), 1.4 (wk14-15)",demand multiplier,Assumption,No public weekly data for Yale,Peaks at midterms and finals
+p_high / p_std / p_low,0.10 / 0.45 / 0.45,share of arrivals,Assumption,No public severity mix for Yale,"High = needs prompt, more intensive ongoing therapy (not crisis care)"
+p_borderline,0.20,share of arrivals,Assumption,,Half truly Standard and half truly Low; tier unclear at triage
+group_accept,0.6,share offered group who accept,Assumption,,Others go to individual therapy
+biweekly_stretch,1.5 (2.0 in the same-sessions test),multiplier on weeks,Assumption,,"1.5: a 5-session course becomes 4 sessions over 8 weeks; 2.0: 5 sessions over 10 weeks"
+intake_hours,1,hours per evaluation,Assumption,,
+init_booked_hours,650,hours per week booked at week 1,Assumption,,Continuing caseload; finishes evenly over weeks 1-6
