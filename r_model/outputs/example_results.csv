@@ -1,0 +1,17 @@
+"policy","triage","reserve","group_share","biweekly_low_need","access_pct_seen_in_time","access_pct_high_need_within_1wk","access_wait_weeks_early","access_wait_weeks_late","approp_undertreated_borderline","approp_overtreated_borderline","approp_pct_sessions_cut_by_biweekly","utilization_pct"
+"Baseline (status quo proxy)","Perfect triage",0,0,FALSE,96,59.9,1,1.9,0,0,0,93
+"Baseline (status quo proxy)","0% routed up",0,0,FALSE,96.4,64.6,1,1.76,235,0,0,93
+"Baseline (status quo proxy)","50% routed up",0,0,FALSE,96,59.9,1,1.9,118,118,0,93
+"Baseline (status quo proxy)","100% routed up",0,0,FALSE,95.5,56,1,2.05,0,236,0,93.1
+"Stepped care","Perfect triage",0,0.053,FALSE,100,99.6,1,1.01,0,0,0,87.7
+"Stepped care","0% routed up",0,0.053,FALSE,100,100,1,1,235,0,0,83.1
+"Stepped care","50% routed up",0,0.053,FALSE,100,99.6,1,1.01,118,118,0,87.7
+"Stepped care","100% routed up",0,0.053,FALSE,99.2,92.1,1,1.18,0,236,0,91.3
+"Safeguarded (v1 recommendation)","Perfect triage",0.15,0.053,TRUE,100,99.9,1,1,0,0,3.1,84.4
+"Safeguarded (v1 recommendation)","0% routed up",0.15,0.053,TRUE,100,100,1,1,235,0,3.8,79
+"Safeguarded (v1 recommendation)","50% routed up",0.15,0.053,TRUE,100,99.9,1,1,118,118,3.1,84.4
+"Safeguarded (v1 recommendation)","100% routed up",0.15,0.053,TRUE,99.7,97.4,1,1.09,0,236,2.4,89.2
+"Recommended (grid search)","Perfect triage",0,0.04,FALSE,100,99.8,1,1.01,0,0,0,86.4
+"Recommended (grid search)","0% routed up",0,0.04,FALSE,99.8,100,1,1.38,235,0,0,81.8
+"Recommended (grid search)","50% routed up",0,0.04,FALSE,100,99.8,1,1.01,118,118,0,86.4
+"Recommended (grid search)","100% routed up",0,0.04,FALSE,99.5,94.8,1,1.12,0,236,0,90.3
